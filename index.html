@@ -1,1060 +1,784 @@
 
 <!doctype html>
-<html>
+<html lang="th">
 
 <head>
   <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>มะลิ IPTV</title>
   <link rel="icon" href="./favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            font-family: 'Inter', sans-serif;
-            background: radial-gradient(circle at 10% 20%, #000000, #001111, #222);
-            color: #fff;
-            min-height: 100vh;
-            padding-bottom: 2rem;
-        }
-        ::-webkit-scrollbar {
-            width: 6px;
-            height: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.05);
-            border-radius: 10px;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #7c6df0;
-            border-radius: 10px;
-        }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+      background: radial-gradient(circle at 10% 20%, #000000, #001111, #222);
+      color: #fff;
+      min-height: 100vh;
+      padding-bottom: 2rem;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #7c6df0;
+      border-radius: 10px;
+    }
 
-        /* NAVBAR */
-        .navbar {
-            background: rgba(0, 1, 4, 20);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-            padding: 0.75rem 1.5rem;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-        }
-        .logo {
-            font-size: 1.6rem;
-            font-weight: 700;
-            background: linear-gradient(135deg, #108120, #ffffdd);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-decoration: none;
-            letter-spacing: -0.5px;
-            flex-shrink: 0;
-        }
-        .categories {
-            display: flex;
-            gap: 0.5rem;
-            overflow-x: auto;
-            padding: 0.25rem 0;
-            flex: 1;
-            scrollbar-width: thin;
-            -webkit-overflow-scrolling: touch;
-        }
-        .categories::-webkit-scrollbar {
-            height: 4px;
-        }
-        .cat-btn {
-            background: transparent;
-            border: none;
-            color: rgba(255, 255, 255, 0.6);
-            padding: 0.4rem 1rem;
-            font-size: 0.85rem;
-            font-weight: 500;
-            border-radius: 30px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            white-space: nowrap;
-            font-family: 'Inter', sans-serif;
-            letter-spacing: 0.3px;
-            position: relative;
-        }
-        .cat-btn:hover {
-            color: #fff;
-            background: rgba(255, 255, 255, 0.2);
-        }
-        .cat-btn.active {
-            color: #fff;
-            background: rgba(88, 69, 107, 0.25);
-            box-shadow: 0 0 0 1px rgba(124, 109, 240, 0.3);
-        }
-        .cat-btn i {
-            margin-right: 5px;
-            font-size: 0.9rem;
-        }
+    /* NAVBAR */
+    .navbar {
+      background: rgba(0, 1, 4, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 0.75rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #108120, #ffffdd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+    .categories {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding: 0.25rem 0;
+      flex: 1;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+    .categories::-webkit-scrollbar {
+      height: 4px;
+    }
+    .cat-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.65);
+      padding: 0.4rem 1rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      white-space: nowrap;
+      font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+      letter-spacing: 0.3px;
+    }
+    .cat-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .cat-btn.active {
+      color: #fff;
+      background: rgba(88, 69, 107, 0.35);
+      box-shadow: 0 0 0 1px rgba(124, 109, 240, 0.4);
+    }
+    .cat-btn i {
+      margin-right: 5px;
+      font-size: 0.9rem;
+    }
 
-        .search-box {
-            display: flex;
-            align-items: center;
-            background: rgba(255, 255, 255, 0.07);
-            border-radius: 30px;
-            padding: 0.3rem 0.3rem 0.3rem 1rem;
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            transition: border 0.25s;
-            flex-shrink: 0;
-            min-width: 180px;
-        }
-        .search-box:focus-within {
-            border-color: rgba(124, 109, 240, 0.5);
-        }
-        .search-box input {
-            background: transparent;
-            border: none;
-            outline: none;
-            color: #fff;
-            font-size: 0.85rem;
-            padding: 0.4rem 0;
-            width: 100%;
-            font-family: 'Inter', sans-serif;
-        }
-        .search-box input::placeholder {
-            color: rgba(255, 255, 255, 0.35);
-        }
-        .search-box .search-icon {
-            color: rgba(255, 255, 255, 0.4);
-            font-size: 1rem;
-            padding: 0.4rem 0.8rem;
-            cursor: pointer;
-            transition: color 0.2s;
-        }
-        .search-box .search-icon:hover {
-            color: #a78bfa;
-        }
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 30px;
+      padding: 0.3rem 0.3rem 0.3rem 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: border 0.25s;
+      flex-shrink: 0;
+      min-width: 180px;
+    }
+    .search-box:focus-within {
+      border-color: rgba(124, 109, 240, 0.5);
+    }
+    .search-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-size: 0.85rem;
+      padding: 0.4rem 0;
+      width: 100%;
+      font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+    }
+    .search-box input::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+    .search-box .search-icon {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 1rem;
+      padding: 0.4rem 0.8rem;
+    }
 
-        /* MAIN GRID */
-        .main-wrap {
-            max-width: 1400px;
-            margin: 1.5rem auto 0;
-            padding: 0 1.5rem;
-        }
-        .section-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.25rem;
-        }
-        .section-header h2 {
-            font-size: 1.1rem;
-            font-weight: 600;
-            color: rgba(255, 255, 255, 0.8);
-            letter-spacing: 0.5px;
-        }
-        .section-header h2 i {
-            color: #a78bfa;
-            margin-right: 8px;
-        }
-        .section-header .result-count {
-            font-size: 0.8rem;
-            color: rgba(255, 255, 255, 0.4);
-        }
+    /* MAIN GRID */
+    .main-wrap {
+      max-width: 1400px;
+      margin: 1.5rem auto 0;
+      padding: 0 1.5rem;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+    .section-header h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.85);
+      letter-spacing: 0.5px;
+    }
+    .section-header h2 i {
+      color: #a78bfa;
+      margin-right: 8px;
+    }
+    .section-header .result-count {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.45);
+    }
 
-        .channels-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-            gap: 1rem;
-        }
-        @media (min-width: 576px) {
-            .channels-grid {
-                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-            }
-        }
-        @media (min-width: 768px) {
-            .channels-grid {
-                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            }
-        }
-        @media (min-width: 992px) {
-            .channels-grid {
-                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-            }
-        }
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 1rem;
+    }
+    @media (min-width: 576px) {
+      .channels-grid {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      }
+    }
+    @media (min-width: 768px) {
+      .channels-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      }
+    }
+    @media (min-width: 992px) {
+      .channels-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      }
+    }
 
-        .channel-card {
-            background: rgba(255, 255, 255, 0.04);
-            backdrop-filter: blur(4px);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            border-radius: 16px;
-            padding: 1rem 0.5rem;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-            text-decoration: none;
-            color: #fff;
-            min-height: 130px;
-            position: relative;
-        }
-        .channel-card:hover {
-            transform: translateY(-6px);
-            background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(124, 109, 240, 0.3);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
-        }
-        .channel-card:active {
-            transform: scale(0.96);
-        }
-        .channel-card .logo-wrap {
-            width: 70px;
-            height: 70px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 12px;
-            background: rgba(0, 0, 0, 0.25);
-            padding: 6px;
-            margin-bottom: 0.6rem;
-            transition: background 0.3s;
-        }
-        .channel-card:hover .logo-wrap {
-            background: rgba(0, 0, 0, 0.35);
-        }
-        .channel-card .logo-wrap img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.2));
-            transition: transform 0.3s;
-        }
-        .channel-card:hover .logo-wrap img {
-            transform: scale(1.05);
-        }
-        .channel-card .channel-name {
-            font-size: 0.7rem;
-            font-weight: 500;
-            color: rgba(255, 255, 255, 0.75);
-            line-height: 1.3;
-            display: -webkit-box;
-            -webkit-line-clamp: 2;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-            max-width: 100%;
-            padding: 0 0.2rem;
-        }
-        .channel-card .play-icon {
-            position: absolute;
-            top: 8px;
-            right: 10px;
-            font-size: 0.7rem;
-            color: rgba(255, 255, 255, 0.15);
-            transition: color 0.3s;
-        }
-        .channel-card:hover .play-icon {
-            color: rgba(167, 139, 250, 0.7);
-        }
+    .channel-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 1rem 0.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      color: #fff;
+      min-height: 130px;
+      position: relative;
+      touch-action: manipulation;
+    }
+    .channel-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(124, 109, 240, 0.35);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+    .channel-card:active {
+      transform: scale(0.97);
+    }
+    .channel-card .logo-wrap {
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 6px;
+      margin-bottom: 0.6rem;
+    }
+    .channel-card .logo-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .channel-card .channel-name {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.8);
+      line-height: 1.3;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      max-width: 100%;
+      padding: 0 0.25rem;
+    }
+    .channel-card .play-icon {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.25);
+    }
 
-        /* MODAL */
-        .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(10px);
-            z-index: 999;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 1.5rem;
-            animation: fadeIn 0.3s ease;
-        }
-        .modal-overlay.active {
-            display: flex;
-        }
-        .modal-box {
-            background: #1a1833;
-            border-radius: 20px;
-            width: 100%;
-            max-width: 1000px;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            animation: slideUp 0.35s ease;
-        }
-        .modal-box .modal-close {
-            position: absolute;
-            top: 12px;
-            right: 16px;
-            background: rgba(0, 0, 0, 0.5);
-            border: none;
-            color: #fff;
-            font-size: 1.6rem;
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: background 0.2s;
-            z-index: 10;
-            backdrop-filter: blur(4px);
-        }
-        .modal-box .modal-close:hover {
-            background: rgba(255, 255, 255, 0.15);
-        }
-        .modal-box iframe {
-            width: 100%;
-            height: 70vh;
-            min-height: 400px;
-            border: none;
-            display: block;
-            background: #000;
-        }
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .modal-overlay.active {
+      display: flex;
+    }
+    .modal-box {
+      background: #1a1833;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 1000px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 1rem;
+      background: rgba(0, 0, 0, 0.35);
+      gap: 0.75rem;
+    }
+    .modal-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+    .modal-ext-btn {
+      background: rgba(124, 109, 240, 0.25);
+      color: #e9d5ff;
+      border: 1px solid rgba(124, 109, 240, 0.45);
+      border-radius: 999px;
+      padding: 0.3rem 0.75rem;
+      font-size: 0.75rem;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .modal-close {
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #fff;
+      font-size: 1.4rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .modal-box iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 75vh;
+      min-height: 220px;
+      border: none;
+      display: block;
+      background: #000;
+    }
 
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
-        }
-        @keyframes slideUp {
-            from {
-                transform: translateY(30px);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1rem;
+      color: rgba(255, 255, 255, 0.35);
+    }
+    .empty-state i {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 0.75rem;
+    }
 
-        /* EMPTY STATE */
-        .empty-state {
-            grid-column: 1 / -1;
-            text-align: center;
-            padding: 3rem 1rem;
-            color: rgba(255, 255, 255, 0.3);
-        }
-        .empty-state i {
-            font-size: 3rem;
-            display: block;
-            margin-bottom: 0.75rem;
-        }
-        .empty-state p {
-            font-size: 0.95rem;
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 640px) {
-            .nav-container {
-                flex-direction: column;
-                align-items: stretch;
-                gap: 0.75rem;
-            }
-            .logo {
-                text-align: center;
-                font-size: 1.4rem;
-            }
-            .categories {
-                gap: 0.3rem;
-                padding-bottom: 0.2rem;
-            }
-            .cat-btn {
-                font-size: 0.75rem;
-                padding: 0.3rem 0.8rem;
-            }
-            .search-box {
-                min-width: unset;
-                width: 100%;
-            }
-            .channels-grid {
-                grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
-                gap: 0.7rem;
-            }
-            .channel-card {
-                min-height: 110px;
-                padding: 0.7rem 0.3rem;
-            }
-            .channel-card .logo-wrap {
-                width: 55px;
-                height: 55px;
-            }
-            .channel-card .channel-name {
-                font-size: 0.6rem;
-            }
-            .modal-box iframe {
-                height: 50vh;
-                min-height: 250px;
-            }
-            .modal-box .modal-close {
-                top: 6px;
-                right: 10px;
-                width: 34px;
-                height: 34px;
-                font-size: 1.3rem;
-            }
-        }
-        @media (max-width: 400px) {
-            .channels-grid {
-                grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-                gap: 0.5rem;
-            }
-            .channel-card .logo-wrap {
-                width: 90px;
-                height: 90px;
-            }
-            .channel-card .channel-name {
-                font-size: 0.55rem;
-            }
-        }
-    </style>
+    @media (max-width: 640px) {
+      .navbar {
+        padding: 0.65rem 1rem;
+      }
+      .nav-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.6rem;
+      }
+      .logo {
+        text-align: center;
+        font-size: 1.35rem;
+      }
+      .cat-btn {
+        font-size: 0.75rem;
+        padding: 0.3rem 0.8rem;
+      }
+      .search-box {
+        min-width: unset;
+        width: 100%;
+      }
+      .main-wrap {
+        padding: 0 1rem;
+      }
+      .channels-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 0.7rem;
+      }
+      .channel-card {
+        min-height: 110px;
+        padding: 0.7rem 0.35rem;
+      }
+      .channel-card .logo-wrap {
+        width: 56px;
+        height: 56px;
+      }
+      .channel-card .channel-name {
+        font-size: 0.65rem;
+      }
+      .modal-overlay {
+        padding: 0.5rem;
+      }
+    }
+    @media (max-width: 400px) {
+      .channels-grid {
+        grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+        gap: 0.5rem;
+      }
+      .channel-card .logo-wrap {
+        width: 48px;
+        height: 48px;
+      }
+      .channel-card .channel-name {
+        font-size: 0.6rem;
+      }
+    }
+  </style>
 </head>
+
 <body>
-
-    <!-- NAVBAR -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="go:vip2" class="logo">มะลิ IPTV</a>
-            <div class="categories" id="categoryContainer">
-                <!-- สร้างด้วย JS -->
-            </div>
-            <div class="search-box">
-                <input type="text" id="searchInput" placeholder="ค้นหาช่อง..." autocomplete="off">
-                <i class="bi bi-search search-icon"></i>
-            </div>
-        </div>
-    </nav>
-
-    <!-- MAIN -->
-    <div class="main-wrap">
-        <div class="section-header">
-            <h2><i class="bi bi-broadcast"></i> <span id="categoryTitle">ฟรีทีวี</span></h2>
-            <span class="result-count" id="resultCount">0 ช่อง</span>
-        </div>
-        <div class="channels-grid" id="channelsGrid">
-            <!-- สร้างด้วย JS -->
-        </div>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#fr" class="logo">มะลิ IPTV</a>
+      <div class="categories" id="categoryContainer"></div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ค้นหาช่อง..." autocomplete="off">
+        <i class="bi bi-search search-icon"></i>
+      </div>
     </div>
+  </nav>
 
-    <!-- MODAL PLAYER -->
-    <div class="modal-overlay" id="playerModal">
-        <div class="modal-box">
-            <button class="modal-close" id="closeModalBtn">&times;</button>
-            <iframe id="playerIframe" src="" allowfullscreen loading="lazy"></iframe>
-        </div>
+  <div class="main-wrap">
+    <div class="section-header">
+      <h2><i class="bi bi-broadcast"></i> <span id="categoryTitle">ฟรีทีวี</span></h2>
+      <span class="result-count" id="resultCount">0 ช่อง</span>
     </div>
+    <div class="channels-grid" id="channelsGrid"></div>
+  </div>
 
-    <script>
-        // ============================================================
-        //  DATA — ช่องทั้งหมดจากไฟล์ HTML ที่ให้มา (คัดเลือกตัวอย่างครบทุกหมวด)
-        // ============================================================
-        const CHANNELS = {
+  <div class="modal-overlay" id="playerModal">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span class="modal-title" id="modalChannelTitle">กำลังโหลดช่อง...</span>
+        <div class="modal-actions">
+          <a id="openExternalBtn" class="modal-ext-btn" href="#" target="_blank" rel="noopener noreferrer">เปิดแยกแท็บ</a>
+          <button class="modal-close" id="closeModalBtn" aria-label="ปิด">&times;</button>
+        </div>
+      </div>
+      <iframe
+        id="playerIframe"
+        src=""
+        allow="autoplay; fullscreen; encrypted-media; picture-in-picture"
+        allowfullscreen
+        webkit-playsinline
+        playsinline
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+    </div>
+  </div>
 
-            // ---------- ฟรีทีวี (fr.html) ----------
-            fr: [
-                
- 		{ id: 'ch3', name: 'ช่อง 3HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/3HD.png',
-                    	url: 'https://kicksball.com/player/ch3hd' },
-                { id: 'ch5', name: 'ช่อง 5HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/5hd.png',
-                    	url: 'https://kicksball.com/player/ch5hd' },
-                { id: 'ch7', name: 'ช่อง 7HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/7HD.png',
-                    	url: 'https://kicksball.com/player/ch7hd' },  
-             	{ id: 'mcot', name: 'MCOTHD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/MCOT.png',
-                    	url: 'https://kicksball.com/player/mcothd' },               
-		{ id: 'nbt', name: 'NBT HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/nbt.png',
-                    	url: 'https://kicksball.com/player/nbt2hd' },
-                { id: 'thairath', name: 'ไทยรัฐทีวี', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/ThaiRath.png',
-                    	url: 'https://kicksball.com/player/thairathtv' },
-                { id: 'pptv', name: 'PPTV', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/PPTV.png',
-                    	url: 'https://kicksball.com/player/pptv' }, 
-		{ id: 'tpbs', name: 'Thai PBS HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/tpbs.png',
-                    	url: 'https://kicksball.com/player/thaipbs' },
- 		{ id: 'amarin', name: 'อมรินทร์ทีวี HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/AmarinTV.png',
-                    	url: 'https://kicksball.com/player/amarintv' },
-                { id: 'gmmone', name: 'One31', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/One.png',
-                    	url: 'https://kicksball.com/player/one31' },
-                { id: 'nation', name: 'Nation TV', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Nation.png',
-                    	url: 'https://kicksball.com/player/nationtv' },
-                { id: 'tnn24', name: 'TNN24', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/tnn16.png',
-                    	url: 'https://kicksball.com/player/tnn' },  
-		{ id: 'workpoint', name: 'Workpoint TV', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/workpoint.png',
-                    	url: 'https://kicksball.com/player/workpointtv' },
-                { id: 'gmmchannel', name: 'GMM Channel', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/gmm25.png',
-                    	url: 'https://kicksball.com/player/gmm25' },
-                { id: 'mono', name: 'Mono Sport', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Mono29.png',
-                    	url: 'https://kicksball.com/player/mono29' },
-		{ id: 'ch8', name: 'ช่อง 8HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/CH8.png',
-                    	url: 'https://kicksball.com/player/ch8' },
-                { id: '24u', name: 'True4U', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/true4u.png',
-                    	url: 'https://kicksball.com/player/true4u' },
+  <script>
+    const CHANNELS = {
+      fr: [
+        { id: 'ch3', name: 'ช่อง 3HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/3HD.png', url: 'https://kicksball.com/player/ch3hd' },
+        { id: 'ch5', name: 'ช่อง 5HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/5hd.png', url: 'https://kicksball.com/player/ch5hd' },
+        { id: 'ch7', name: 'ช่อง 7HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/7HD.png', url: 'https://kicksball.com/player/ch7hd' },
+        { id: 'mcot', name: 'MCOTHD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/MCOT.png', url: 'https://kicksball.com/player/mcothd' },
+        { id: 'nbt', name: 'NBT HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/nbt.png', url: 'https://kicksball.com/player/nbt2hd' },
+        { id: 'thairath', name: 'ไทยรัฐทีวี', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/ThaiRath.png', url: 'https://kicksball.com/player/thairathtv' },
+        { id: 'pptv', name: 'PPTV', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/PPTV.png', url: 'https://kicksball.com/player/pptv' },
+        { id: 'tpbs', name: 'Thai PBS HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/tpbs.png', url: 'https://kicksball.com/player/thaipbs' },
+        { id: 'amarin', name: 'อมรินทร์ทีวี HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/AmarinTV.png', url: 'https://kicksball.com/player/amarintv' },
+        { id: 'gmmone', name: 'One31', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/One.png', url: 'https://kicksball.com/player/one31' },
+        { id: 'nation', name: 'Nation TV', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Nation.png', url: 'https://kicksball.com/player/nationtv' },
+        { id: 'tnn24', name: 'TNN24', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/tnn16.png', url: 'https://kicksball.com/player/tnn' },
+        { id: 'workpoint', name: 'Workpoint TV', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/workpoint.png', url: 'https://kicksball.com/player/workpointtv' },
+        { id: 'gmmchannel', name: 'GMM Channel', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/gmm25.png', url: 'https://kicksball.com/player/gmm25' },
+        { id: 'mono', name: 'Mono Sport', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Mono29.png', url: 'https://kicksball.com/player/mono29' },
+        { id: 'ch8', name: 'ช่อง 8HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/CH8.png', url: 'https://kicksball.com/player/ch8' },
+        { id: '24u', name: 'True4U', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/true4u.png', url: 'https://kicksball.com/player/true4u' },
+        { id: 'hd-abc', name: 'ABC News', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/abcnews.png', url: 'https://kicksball.com/player/abcnews' },
+        { id: 'hd-al-jazeera', name: 'Al-jazeera', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/aljazeera.png', url: 'https://kicksball.com/player/al-jazeera-english-hd' },
+        { id: 'hd-arirang', name: 'arirang', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/arirang.png', url: 'https://kicksball.com/player/arirang' },
+        { id: 'uk-bbcnewshd', name: 'BBC News', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/BBCNEWS.png', url: 'https://kicksball.com/player/bbc-news' },
+        { id: 'sd-bloomberg', name: 'Bloomberg', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/BloombergTelevision.png', url: 'https://kicksball.com/player/bloomberg-television' },
+        { id: 'cgtn', name: 'CGTN', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/CGTN2.png', url: 'https://kicksball.com/player/cgtn' },
+        { id: 'cna', name: 'CNA', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/cna.png', url: 'https://kicksball.com/player/cna' },
+        { id: 'cnn', name: 'CNN', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/cnn.png', url: 'https://kicksball.com/player/cnn' },
+        { id: 'sd-deutschewelle', name: 'Deutsche Welle', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/dw.png', url: 'https://kicksball.com/player/dw-english' },
+        { id: 'sd-euronews', name: 'euronews', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/EuroNnews.png', url: 'https://kicksball.com/player/euronews' },
+        { id: 'france24', name: 'france24', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/France24.png', url: 'https://kicksball.com/player/euronews' },
+        { id: 'sd-nhkworld', name: 'NHK World', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/NHK.png', url: 'https://kicksball.com/player/nhk' },
+        { id: 'skynews', name: 'Sky Sports News', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1715648168.png&s=f717aa902e77', url: 'https://kicksball.com/player/skysportsnews' }
+      ],
+      dc: [
+        { id: 'history', name: 'History', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/history.png', url: 'https://kicksball.com/player/history' },
+        { id: 'discovery', name: 'Discovery HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Discovery.png', url: 'https://kicksball.com/player/discovery' },
+        { id: 'samrujlok', name: 'Samrujlok HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/SamRujLok.png', url: 'https://kicksball.com/player/samrujlok' },
+        { id: 'animalshow', name: 'Animal Show HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/AnimalShow.png', url: 'https://kicksball.com/player/animalshow' },
+        { id: 'thainess', name: 'Thainess', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Thainess.png', url: 'https://kicksball.com/player/thainess' },
+        { id: 'food', name: 'Food Network', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/foodnetwork.png', url: 'https://kicksball.com/player/foodnetwork' },
+        { id: 'asianfood', name: 'Asian Food', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/afn.png', url: 'https://kicksball.com/player/afn' },
+        { id: 'tlc', name: 'TLC', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TLC.png', url: 'https://kicksball.com/player/tlc' },
+        { id: 'expsci', name: 'Expolre Science', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/expsci.png', url: 'https://kicksball.com/player/trueexploresci' },
+        { id: 'expwild', name: 'Expolre Wild', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/expwild.png', url: 'https://kicksball.com/player/trueexplorewild' }
+      ],
+      mv: [
+        { id: 'hbo', name: 'HBO', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/HBO.png', url: 'https://kicksball.com/player/hbo' },
+        { id: 'hbofamily', name: 'HBO Family', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/HBOFamily.png', url: 'https://kicksball.com/player/hbo-family' },
+        { id: 'hd-hbohits', name: 'HBO Hits', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/HBOHits.png', url: 'https://kicksball.com/player/hbo-hits' },
+        { id: 'hd-hbosignature', name: 'HBO Signature', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/HBOSignature.png', url: 'https://kicksball.com/player/hbo-signature' },
+        { id: 'cinemax', name: 'Cinemax', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/cinemax.png', url: 'https://kicksball.com/player/cinemax' },
+        { id: 'axn', name: 'AXN', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/AXN.png', url: 'https://kicksball.com/player/axn' },
+        { id: 'hd-Xstream', name: 'Rock Xstream HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/RockXStream.png', url: 'https://kicksball.com/player/rock-x-stream' },
+        { id: 'hd-blueantex', name: 'Rock Action HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/RockAction.png', url: 'https://kicksball.com/player/rock-action' },
+        { id: 'hd-entertain', name: 'Rock Entertainment HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Rock-Entertainment.png', url: 'https://kicksball.com/player/rock-entertainment' },
+        { id: 'warnertv', name: 'Warner TV', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/WarnerTV.png', url: 'https://kicksball.com/player/warnertv' },
+        { id: 'asianmore', name: 'True Asianmore', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueAsianMore.png', url: 'https://kicksball.com/player/trueasianmore' },
+        { id: 'tfilm', name: 'True Film 1', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueFilm-1.png', url: 'https://kicksball.com/player/truefilm1' },
+        { id: 'tfilm2', name: 'True Film 2', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueFilm-2.png', url: 'https://kicksball.com/player/truefilm2' },
+        { id: 'th-thaifilm', name: 'True Thai Film', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueThaiFilm.png', url: 'https://kicksball.com/player/truethaifilm' },
+        { id: 'sd-filmasia', name: 'True Film Asia', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueFilmAsia.png', url: 'https://kicksball.com/player/truefilmasia' },
+        { id: 'sd-moviehits', name: 'True Movie Hits', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueMovieHits.png', url: 'https://kicksball.com/player/truemoviehits' },
+        { id: 'sd-celestial', name: 'Celestial', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/ccm.png', url: 'https://kicksball.com/player/ccm' },
+        { id: 'sd-series', name: 'True Series', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueSeries.png', url: 'https://kicksball.com/player/trueseries' },
+        { id: 'hd-xzyte', name: 'True X-zyte', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueXzyte.png', url: 'https://kicksball.com/player/truex-zyte' },
+        { id: 'monoplus', name: 'monoplus', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Mono29Plus.png', url: 'https://kicksball.com/player/mono29plus' },
+        { id: 'monomusic', name: 'mono music', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Mono29Music.png', url: 'https://kicksball.com/player/mono-29-music-station' },
+        { id: 'asianhits', name: 'Asian Hits', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/AsianHits.png', url: 'https://kicksball.com/player/3bbasian' },
+        { id: 'yunnan', name: 'Yunnan International', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1741274034.png&s=610318e4ca90', url: 'https://kicksball.com/player/yunnan-international' },
+        { id: 'alure', name: 'Alure', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Alure.png', url: 'https://kicksball.com/player/alure-channel' },
+        { id: 'rush', name: 'Rush', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Rush.png', url: 'https://kicksball.com/player/rush-stories' }
+      ],
+      nw: [],
+      kd: [
+        { id: 'hd-aniplus', name: 'Aniplus', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Aniplus.png', url: 'https://kicksball.com/player/anipluschannel' },
+        { id: 'hd-dreamworks', name: 'DreamWorks', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Dreamworks.png', url: 'https://kicksball.com/player/dreamworks' },
+        { id: 'sd-cartoonnetwork', name: 'Cartoon Network', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/cartoonnetwork.png', url: 'https://kicksball.com/player/cartoon-network' },
+        { id: 'sd-cartoonito', name: 'Cartoonito', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Cartoonito.png', url: 'https://kicksball.com/player/cartoonito' },
+        { id: 'sd-disneychannel', name: 'Disney Channe', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/DisneyChannel.png', url: 'https://kicksball.com/player/disney-channel' },
+        { id: 'sd-disneyjunior', name: 'Disney Junior', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/disney-junior.png', url: 'https://kicksball.com/player/disney-junior' },
+        { id: 'sd-disneyxd', name: 'Disney XD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/disney-xd.png', url: 'https://kicksball.com/player/disneyxd' },
+        { id: 'sd-nickjr', name: 'Nick Jr', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Nickjr.png', url: 'https://kicksball.com/player/nickjr' },
+        { id: 'sd-nickelodeon', name: 'Nickelodeon', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Nickelodeon.png', url: 'https://kicksball.com/player/nickelodeon' },
+        { id: 'sd-boomerang', name: 'Boomerang', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Boomerang.png', url: 'https://kicksball.com/player/boomerang' }
+      ],
+      sp: [
+        { id: 'monomax1', name: 'monomax 1', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/monomax.png', url: 'https://kicksball.com/player/monomax-sports1' },
+        { id: 'monomax2', name: 'monomax 2', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/monomax.png', url: 'https://kicksball.com/player/monomax-sports2' },
+        { id: 'monomax3', name: 'monomax 3', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/monomax.png', url: 'https://kicksball.com/player/monomax-sports3' },
+        { id: 'monomax4', name: 'monomax 4', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/monomax.png', url: 'https://kicksball.com/player/monomax-sports4' },
+        { id: 'monomax5', name: 'monomax 5', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/monomax.png', url: 'https://kicksball.com/player/monomax-sports5' },
+        { id: 'monomax6', name: 'monomax 6', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/monomax.png', url: 'https://kicksball.com/player/monomax-sports6' },
+        { id: 'monomax7', name: 'monomax 7', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/monomax.png', url: 'https://kicksball.com/player/monomax-sports7' },
+        { id: 'epl-bein1bkp', name: 'beIN 1', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/bein-1.png', url: 'https://kicksball.com/player/bein1' },
+        { id: 'epl-bein2bkp', name: 'beIN 2 HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/bein-2.png', url: 'https://kicksball.com/player/bein2' },
+        { id: 'epl-bein3bkp', name: 'beIN 3 HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/bein-3.png', url: 'https://kicksball.com/player/bein3' },
+        { id: 'hd-spotv', name: 'SPOTV', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/spotv.png', url: 'https://kicksball.com/player/spotv' },
+        { id: 'hd-spotv2', name: 'SPOTV2', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/spotv2.png', url: 'https://kicksball.com/player/spotv2' },
+        { id: 'hd-tennis', name: 'Tennis', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueTennis.png', url: 'https://kicksball.com/player/truetennis' },
+        { id: 'golfchannel', name: 'golfchannel', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1664801941.png&s=ee6e0249481e', url: 'https://kicksball.com/player/golfchannel' },
+        { id: 'hd-tsport1', name: 'T Sport 1 HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueSport-1.png', url: 'https://kicksball.com/player/tsp1' },
+        { id: 'tsport2', name: 'T Sport2 HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueSport-2.png', url: 'https://kicksball.com/player/tsp2' },
+        { id: 'tspor3', name: 'TSport3 HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueSport-3.png', url: 'https://kicksball.com/player/tsp3' },
+        { id: 'th-tsporthd4', name: 'T Sport 4 HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueSport-4.png', url: 'https://kicksball.com/player/tsp4' },
+        { id: 'sd-tsport5', name: 'T Sport 5 HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueSport-5.png', url: 'https://kicksball.com/player/tsp5' },
+        { id: 'sd-tsport7bkp', name: 'T Sport7 HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueSport-7.png', url: 'https://kicksball.com/player/tsp7' },
+        { id: 'sd-tpf3', name: 'T Premier Football 3', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/tpf3.png', url: 'https://kicksball.com/player/tpf3' },
+        { id: 'sd-tpf4', name: 'T Premier Football 4', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/tpf4.png', url: 'https://kicksball.com/player/tpf4' },
+        { id: 'sd-tpf5', name: 'T Premier Football 5', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/tpf5.png', url: 'https://kicksball.com/player/tpf5' },
+        { id: 'lfctv', name: 'LFC TV', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/LFCTV.png', url: 'https://kicksball.com/player/lfctv' },
+        { id: 'MUTV', name: 'MUTV', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/MUTV.png', url: 'https://kicksball.com/player/mutv' },
+        { id: 'nba', name: 'NBA', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1664532126.png&s=d83e2f76d5f8', url: 'https://kicksball.com/player/nba' },
+        { id: 'onefc', name: 'One Championship', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/one-9.png', url: 'https://kicksball.com/player/onefc' },
+        { id: 'wsport', name: 'Wsport', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1753040687.png&s=74d3232b7dde', url: 'https://kicksball.com/player/w-sport' },
+        { id: 'arenasport2', name: 'arenasport2', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/arena2.png', url: 'https://kicksball.com/player/arenasport2' },
+        { id: 'cbssports', name: 'cbssports', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1697707418.png&s=e037c3c767cf', url: 'https://kicksball.com/player/cbssports' },
+        { id: 'maxsport1hr', name: 'maxsport1hr', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1731005824.png&s=439f51c14f78', url: 'https://kicksball.com/player/maxsport1hr' },
+        { id: 'dazn1', name: 'dazn1', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1679423986.png&s=da18557c3f2b', url: 'https://kicksball.com/player/dazn1' },
+        { id: 'dazn2', name: 'dazn2', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1694286704.png&s=553d03c157b1', url: 'https://kicksball.com/player/dazn2' },
+        { id: 'dazn1es', name: 'dazn1es', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1715571844.png&s=ad52518339ae', url: 'https://kicksball.com/player/dazn1es' },
+        { id: 'dazn2es', name: 'dazn2es', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1715571857.png&s=285bf8fb35f6', url: 'https://kicksball.com/player/dazn2es' },
+        { id: 'dazn3es', name: 'dazn3es', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1737512608.png&s=55f54676091a', url: 'https://kicksball.com/player/dazn3es' },
+        { id: 'daznf1', name: 'daznf1', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1696279327.png&s=9a58618567f2', url: 'https://kicksball.com/player/daznf1' },
+        { id: 'foxsports1usa', name: 'foxsports1usa', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1664219664.png&s=639721d08c39', url: 'https://kicksball.com/player/foxsports1usa' },
+        { id: 'foxsports2usa', name: 'foxsports2usa', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1673668104.png&s=8e14abd2b84a', url: 'https://kicksball.com/player/foxsports2usa' },
+        { id: 'sporttv1', name: 'sporttv1', logo: '', url: 'https://kicksball.com/player/sporttv1' },
+        { id: 'event1', name: 'event1', logo: '', url: 'https://kicksball.com/player/event1' },
+        { id: 'event2', name: 'event2', logo: '', url: 'https://kicksball.com/player/event2' },
+        { id: 'event3', name: 'event3', logo: '', url: 'https://kicksball.com/player/event3' },
+        { id: 'event4', name: 'event4', logo: '', url: 'https://kicksball.com/player/event4' },
+        { id: 'event5', name: 'event5', logo: '', url: 'https://kicksball.com/player/event5' },
+        { id: 'event6', name: 'event6', logo: '', url: 'https://kicksball.com/player/event6' },
+        { id: 'event7', name: 'event7', logo: '', url: 'https://kicksball.com/player/event7' },
+        { id: 'event8', name: 'event8', logo: '', url: 'https://kicksball.com/player/event8' }
+      ],
+      as: [
+        { id: 'playsportsfootball1', name: 'เพลย์สปอร์ต 1', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20250820134447018596.png', url: 'https://kicksball.com/player/playsportsfootball1' },
+        { id: 'playsportsfootball2', name: 'เพลย์สปอร์ต 2', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20250820134510018921.png', url: 'https://kicksball.com/player/playsportsfootball2' },
+        { id: 'playsportsfootball3', name: 'เพลย์สปอร์ต 3 T1', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20250820134307018922.png', url: 'https://kicksball.com/player/playsportsfootball3' },
+        { id: 'playsportsfootball4', name: 'เพลย์สปอร์ต 4 T1', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20250820134554018923.png', url: 'https://kicksball.com/player/playsportsfootball4' },
+        { id: 'playsportsfootball5', name: 'เพลย์สปอร์ต 5 T2', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20250820134554018923.png', url: 'https://kicksball.com/player/playsportsfootball5' },
+        { id: 'playsportsfootball6', name: 'เพลย์สปอร์ต 6 T2', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20250820141703018925.png', url: 'https://kicksball.com/player/playsportsfootball6' },
+        { id: 'playsportsfootball7', name: 'เพลย์สปอร์ต 7 T2', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20250820141713018926.png', url: 'https://kicksball.com/player/playsportsfootball7' },
+        { id: 'playsportsfootball8', name: 'เพลย์สปอร์ต 8 T2', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250820141727018927.png', url: 'https://kicksball.com/player/playsportsfootball8' },
+        { id: 'playsportsfootball9', name: 'เพลย์สปอร์ต 9 T2', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250820141740018928.png', url: 'https://kicksball.com/player/playsportsfootball9' },
+        { id: 'playsportsfootball10', name: 'เพลย์สปอร์ต 10 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250820141752018929.png', url: 'https://kicksball.com/player/playsportsfootball10' },
+        { id: 'playsportsfootball11', name: 'เพลย์สปอร์ต 11 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909155033022500.png', url: 'https://kicksball.com/player/playsportsfootball11' },
+        { id: 'playsportsfootball12', name: 'เพลย์สปอร์ต 12 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163216022531.png', url: 'https://kicksball.com/player/playsportsfootball12' },
+        { id: 'playsportsfootball13', name: 'เพลย์สปอร์ต 13T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163244022532.png', url: 'https://kicksball.com/player/playsportsfootball13' },
+        { id: 'playsportsfootball14', name: 'เพลย์สปอร์ต 14 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163300022533.png', url: 'https://kicksball.com/player/playsportsfootball14' },
+        { id: 'playsportsfootball15', name: 'เพลย์สปอร์ต 15 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163318022534.png', url: 'https://kicksball.com/player/playsportsfootball15' },
+        { id: 'playsportsfootball16', name: 'เพลย์สปอร์ต 16 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163342022535.png', url: 'https://kicksball.com/player/playsportsfootball16' },
+        { id: 'playsportsfootball17', name: 'เพลย์สปอร์ต 17 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163358022536.png', url: 'https://kicksball.com/player/playsportsfootball17' },
+        { id: 'playsportsfootball18', name: 'เพลย์สปอร์ต 18 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163413022512.png', url: 'https://kicksball.com/player/playsportsfootball18' },
+        { id: 'playsportsfootball19', name: 'เพลย์สปอร์ต 19 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163428022513.png', url: 'https://kicksball.com/player/playsportsfootball19' },
+        { id: 'playsportsfootball20', name: 'เพลย์สปอร์ต 20 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163443022537.png', url: 'https://kicksball.com/player/playsportsfootball20' },
+        { id: 'playsportsfootball21', name: 'เพลย์สปอร์ต 21 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163458022538.png', url: 'https://kicksball.com/player/playsportsfootball21' },
+        { id: 'playsportsfootball22', name: 'เพลย์สปอร์ต 22 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163511022539.png', url: 'https://kicksball.com/player/playsportsfootball22' },
+        { id: 'playsportsfootball23', name: 'เพลย์สปอร์ต 23 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163527022540.png', url: 'https://kicksball.com/player/playsportsfootball23' },
+        { id: 'playsportsfootball24', name: 'เพลย์สปอร์ต 24 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163543022541.png', url: 'https://kicksball.com/player/playsportsfootball24' },
+        { id: 'playsportsfootball25', name: 'เพลย์สปอร์ต 25 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163557022542.png', url: 'https://kicksball.com/player/playsportsfootball25' },
+        { id: 'playsportsfootball26', name: 'เพลย์สปอร์ต 26 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163611022543.png', url: 'https://kicksball.com/player/playsportsfootball26' },
+        { id: 'playsportsfootball27', name: 'เพลย์สปอร์ต 27 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163624022544.png', url: 'https://kicksball.com/player/playsportsfootball27' },
+        { id: 'playsports41', name: 'เพลย์สปอร์ต 41 มวย', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20260422135014049847.png', url: 'https://kicksball.com/player/playsports41' },
+        { id: 'playsports46', name: 'เพลย์สปอร์ต 46 Esport', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20251009133158026251.png', url: 'https://kicksball.com/player/playsports46' },
+        { id: 'playsports51', name: 'เพลย์สปอร์ต 51 NFL', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20250820084603019566.png', url: 'https://kicksball.com/player/playsports51' },
+        { id: 'playsports52', name: 'เพลย์สปอร์ต 52 NFL', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20250901150258021674.png', url: 'https://kicksball.com/player/playsports52' },
+        { id: 'playsports53', name: 'เพลย์สปอร์ต 53 NFL', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20250901150316021675.png', url: 'https://kicksball.com/player/playsports53' },
+        { id: 'playsports55', name: 'เพลย์สปอร์ต 55 NBA', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20251001131957025352.png', url: 'https://kicksball.com/player/playsports55' },
+        { id: 'playsports56', name: 'เพลย์สปอร์ต 56 NBA', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20251001132050025353.png', url: 'https://kicksball.com/player/playsports56' },
+        { id: 'playsports57', name: 'เพลย์สปอร์ต 57 NBA', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20260506151431051870.png', url: 'https://kicksball.com/player/playsports57' },
+        { id: 'playsports61', name: 'เพลย์สปอร์ต 61 กอล์ฟ', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20251226102333034473.png', url: 'https://kicksball.com/player/playsports61' },
+        { id: 'playsports64', name: 'เพลย์สปอร์ต 64 กอล์ฟ', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20251226110300034557.png', url: 'https://kicksball.com/player/playsports64' },
+        { id: 'playsports66', name: 'เพลย์สปอร์ต 66 กอล์ฟ', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20251226191646034596.png', url: 'https://kicksball.com/player/playsports66' },
+        { id: 'playsports69', name: 'เพลย์สปอร์ต 69 กอล์ฟ', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20251226191916034600.png', url: 'https://kicksball.com/player/playsports69' },
+        { id: 'playsports71', name: 'เพลย์สปอร์ต 71 เทนนิส', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20260106094208034571.png', url: 'https://kicksball.com/player/playsports71' },
+        { id: 'playsports72', name: 'เพลย์สปอร์ต 72 เทนนิส', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20260106094343034572.png', url: 'https://kicksball.com/player/playsports72' },
+        { id: 'playsports73', name: 'เพลย์สปอร์ต 73 เทนนิส', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20260106094531034573.png', url: 'https://kicksball.com/player/playsports73' },
+        { id: 'playsports74', name: 'เพลย์สปอร์ต 74 เทนนิส', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20260106094717034581.png', url: 'https://kicksball.com/player/playsports74' },
+        { id: 'playsports90', name: 'เพลย์สปอร์ต 90 บุนเดสลีก้า', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20260629121703060032.png', url: 'https://kicksball.com/player/playsports90' },
+        { id: 'playsports91', name: 'เพลย์สปอร์ต 91 บุนเดสลีก้า', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20260731134749064630.png', url: 'https://kicksball.com/player/playsports91' },
+        { id: 'playsports92', name: 'เพลย์สปอร์ต 92 บุนเดสลีก้า', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20260731134816064651.png', url: 'https://kicksball.com/player/playsports92' },
+        { id: 'playsports93', name: 'เพลย์สปอร์ต 93 บุนเดสลีก้า', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20260731134830064652.png', url: 'https://kicksball.com/player/playsports93' },
+        { id: 'playsports94', name: 'เพลย์สปอร์ต 94 บุนเดสลีก้า', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20260731134851064653.png', url: 'https://kicksball.com/player/playsports94' },
+        { id: 'playsports95', name: 'เพลย์สปอร์ต 95 บุนเดสลีก้า', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20260806091703064654.png', url: 'https://kicksball.com/player/playsports95' },
+        { id: 'playsports96', name: 'เพลย์สปอร์ต 96 บุนเดสลีก้า', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20260731134957064655.png', url: 'https://kicksball.com/player/playsports96' }
+      ],
+      ot: [
+        { id: 'movie2free', name: 'movie2free', logo: 'https://movie2free.co/wp-content/uploads/2026/07/movie2free.png', url: 'https://movie2free.co/' },
+        { id: 'hd24k', name: 'hd24k', logo: 'https://hd24k.com/wp-content/uploads/2024/11/hd24k.png', url: 'https://hd24k.com/' },
+        { id: 'series99', name: 'series99', logo: 'https://series99.net/wp-content/uploads/2026/01/series99-HD.png', url: 'https://series99.net/' }
+      ]
+    };
 
-                { id: 'hd-abc', name: 'ABC News', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/abcnews.png',
-                    	url: 'https://kicksball.com/player/abcnews' },
-		{ id: 'hd-al-jazeera', name: 'Al-jazeera', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/aljazeera.png',
-                    	url: 'https://kicksball.com/player/al-jazeera-english-hd' },
-		{ id: 'hd-arirang', name: 'arirang', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/arirang.png',
-                    	url: 'https://kicksball.com/player/arirang' },
-		{ id: 'uk-bbcnewshd', name: 'BBC News', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/BBCNEWS.png',
-                    	url: 'https://kicksball.com/player/bbc-news' },
-  		{ id: 'sd-bloomberg', name: 'Bloomberg', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/BloombergTelevision.png',
-                    	url: 'https://kicksball.com/player/bloomberg-television' },
-  		{ id: 'cgtn', name: 'CGTN', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/CGTN2.png',
-                    	url: 'https://kicksball.com/player/cgtn' },
-		{ id: 'cna', name: 'CNA', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/cna.png',
-			url: 'https://kicksball.com/player/cna' },		
-           	{ id: 'cnn', name: 'CNN', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/cnn.png',
-			url: 'https://kicksball.com/player/cnn' },  		   
-		{ id: 'sd-deutschewelle', name: 'Deutsche Welle', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/dw.png',
-                    	url: 'https://kicksball.com/player/dw-english' },  
-		{ id: 'sd-euronews', name: 'euronews', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/EuroNnews.png',
-			url: 'https://kicksball.com/player/euronews' },
-		{ id: 'france24', name: 'france24', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/France24.png',
-			url: 'https://kicksball.com/player/euronews' },
-                { id: 'sd-nhkworld', name: 'NHK World', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/NHK.png',
-                    	url: 'https://kicksball.com/player/nhk' },        
-                { id: 'skynews ', name: 'Sky Sports News ', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1715648168.png&s=f717aa902e77',
-                    	url: 'https://kicksball.com/player/skysportsnews' },        
+    let currentCategory = 'fr';
+    let searchTerm = '';
 
-            
-            ],
+    const categoryContainer = document.getElementById('categoryContainer');
+    const channelsGrid = document.getElementById('channelsGrid');
+    const categoryTitle = document.getElementById('categoryTitle');
+    const resultCount = document.getElementById('resultCount');
+    const searchInput = document.getElementById('searchInput');
+    const playerModal = document.getElementById('playerModal');
+    const playerIframe = document.getElementById('playerIframe');
+    const modalChannelTitle = document.getElementById('modalChannelTitle');
+    const openExternalBtn = document.getElementById('openExternalBtn');
+    const closeModalBtn = document.getElementById('closeModalBtn');
 
-         
+    const CATEGORIES = [
+      { key: 'fr', label: 'ฟรีทีวี', icon: 'bi-tv' },
+      { key: 'sp', label: 'กีฬา', icon: 'bi-trophy' },
+      { key: 'as', label: 'เพลย์สปอร์ต', icon: 'bi-trophy' },
+      { key: 'dc', label: 'สารคดี', icon: 'bi-book' },
+      { key: 'mv', label: 'บันเทิง', icon: 'bi-film' },
+      { key: 'kd', label: 'เด็ก', icon: 'bi-emoji-smile' },
+      { key: 'ot', label: 'Web อื่น', icon: 'bi-globe' }
+    ];
 
-            // ---------- สารคดี (dc.html) ----------
-            dc: [
+    function renderCategories() {
+      categoryContainer.innerHTML = CATEGORIES.map(cat =>
+        `<button class="cat-btn ${cat.key === currentCategory ? 'active' : ''}" data-category="${cat.key}">
+          <i class="bi ${cat.icon}"></i> ${cat.label}
+        </button>`
+      ).join('');
 
- 		{ id: 'history', name: 'History', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/history.png',
-                    	url: 'https://kicksball.com/player/history' },                
-		{ id: 'discovery', name: 'Discovery HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Discovery.png',
-                    	url: 'https://kicksball.com/player/discovery'},              
-		{ id: 'samrujlok', name: 'Samrujlok HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/SamRujLok.png',
-                    	url: 'https://kicksball.com/player/samrujlok' },		
-		{ id: 'animalshow', name: 'Animal Show HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/AnimalShow.png',
-                   	url: 'https://kicksball.com/player/animalshow' },
-		{ id: 'thainess', name: 'Thainess', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Thainess.png',
-                    	url: 'https://kicksball.com/player/thainess' },
-                { id: 'food', name: 'Food Network', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/foodnetwork.png',
-                    	url: 'https://kicksball.com/player/foodnetwork' },              
-                { id: 'asianfood', name: 'Asian Food', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/afn.png',
-                    	url: 'https://kicksball.com/player/afn' }, 		
-		{ id: 'tlc', name: 'TLC', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TLC.png',
-                    	url: 'https://kicksball.com/player/tlc' },
-  	      	{ id: 'expsci', name: 'Expolre Science', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/expsci.png',
-                    	url: 'https://kicksball.com/player/trueexploresci' },
- 	      	{ id: 'expwild', name: 'Expolre Wild', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/expwild.png',
-                    	url: 'https://kicksball.com/player/trueexplorewild' },
-
-		
-            ],
-
-            // ---------- บันเทิง (mv.html) ----------
-            mv: [
-		
-		{ id: 'hbo', name: 'HBO', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/HBO.png',
-                    	url: 'https://kicksball.com/player/hbo' },              
-                { id: 'hbofamily', name: 'HBO Family', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/HBOFamily.png',
-                    	url: 'https://kicksball.com/player/hbo-family' },              
- 		{ id: 'hd-hbohits', name: 'HBO Hits', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/HBOHits.png',
-		   	url: 'https://kicksball.com/player/hbo-hits' },                
-		{ id: 'hd-hbosignature', name: 'HBO Signature', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/HBOSignature.png',
-                   	 url: 'https://kicksball.com/player/hbo-signature' },               
- 		{ id: 'cinemax', name: 'Cinemax ', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/cinemax.png',
-                   	 url: 'https://kicksball.com/player/cinemax' },               
- 		{ id: 'axn', name: 'AXN', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/AXN.png',
-                    	url: 'https://kicksball.com/player/axn' },		  
-		{ id: 'hd- Xstream', name: 'Rock Xstream HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/RockXStream.png',
-                    	url: 'https://kicksball.com/player/rock-x-stream' },		
-		{ id: 'hd-blueantex', name: 'Rock Action HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/RockAction.png',
-		    	url: 'https://kicksball.com/player/rock-action' },
-		{ id: 'hd-entertain', name: 'Rock Entertainment HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Rock-Entertainment.png',
-		    	url: 'https://kicksball.com/player/rock-entertainment' },                
-                { id: 'warnertv', name: 'Warner TV', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/WarnerTV.png',
-		   	url: 'https://kicksball.com/player/warnertv' }, 
-		{ id: 'asianmore', name: 'True Asianmore', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueAsianMore.png',
- 			url: 'https://kicksball.com/player/trueasianmore' },               	
-  		{ id: 'tfilm', name: 'True Film 1', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueFilm-1.png',
-			url: 'https://kicksball.com/player/truefilm1' },              
-        	{ id: 'tfilm2', name: 'True Film 2', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueFilm-2.png',
-			url: 'https://kicksball.com/player/truefilm2' },
-                { id: 'th-thaifilm', name: 'True Thai Film', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueThaiFilm.png',
-                    	url: 'https://kicksball.com/player/truethaifilm' },        
-                { id: 'sd-filmasia', name: 'True Film Asia', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueFilmAsia.png',
-                    	url: 'https://kicksball.com/player/truefilmasia' },
-                { id: 'sd-moviehits', name: 'True Movie Hits', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueMovieHits.png',
-                    	url: 'https://kicksball.com/player/truemoviehits' },                
-                { id: 'sd-celestial', name: 'Celestial', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/ccm.png',
-                   	 url: 'https://kicksball.com/player/ccm' },
-                { id: 'sd-series', name: 'True Series', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueSeries.png',
-                    	url: 'https://kicksball.com/player/trueseries' },
-		{ id: 'hd-xzyte', name: 'True X-zyte', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueXzyte.png',
-                   	 url: 'https://kicksball.com/player/truex-zyte' },
-		{ id: 'monoplus', name: 'monoplus', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Mono29Plus.png',
-                   	 url: 'https://kicksball.com/player/mono29plus' },
-		{ id: 'monomusic', name: 'mono music', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Mono29Music.png',
-                   	 url: 'https://kicksball.com/player/mono-29-music-station' },
-		{ id: 'asianhits', name: 'Asian Hits', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/AsianHits.png',
-                   	 url: 'https://kicksball.com/player/3bbasian' },
-		{ id: 'yunnan', name: 'Yunnan International', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1741274034.png&s=610318e4ca90',
-                   	 url: 'https://kicksball.com/player/yunnan-international' },
-		{ id: 'alure', name: 'Alure', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Alure.png',
-                   	 url: 'https://kicksball.com/player/alure-channel' },
-		{ id: 'rush', name: 'Rush', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Rush.png',
-                   	 url: 'https://kicksball.com/player/rush-stories' },
-
-               
-            ],
-
-            // ---------- ข่าว (nw.html) ----------
-            nw: [
-                
-              
-
-            ],
-
-            // ---------- เด็ก (kd.html) ----------
-            kd: [
-
-                { id: 'hd-aniplus', name: 'Aniplus', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Aniplus.png',
-                    	url: 'https://kicksball.com/player/anipluschannel' },
-                { id: 'hd-dreamworks', name: 'DreamWorks', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Dreamworks.png',
-                    	url: 'https://kicksball.com/player/dreamworks' },
-                { id: 'sd-cartoonnetwork', name: 'Cartoon Network',logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/cartoonnetwork.png',
-                    	url: 'https://kicksball.com/player/cartoon-network' },
-		{ id: 'sd-cartoonito', name: 'Cartoonito',logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Cartoonito.png',
-                    	url: 'https://kicksball.com/player/cartoonito' },
-		{ id: 'sd-disneychannel', name: 'Disney Channe',logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/DisneyChannel.png',
-                    	url: 'https://kicksball.com/player/disney-channel' },
-		{ id: 'sd-disneyjunior', name: 'Disney Junior',logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/disney-junior.png',
-                    	url: 'https://kicksball.com/player/disney-junior' },
-		{ id: 'sd-disneyxd', name: 'Disney XD',logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/disney-xd.png',
-                    	url: 'https://kicksball.com/player/disneyxd' },
-		{ id: 'sd-nickjr', name: 'Nick Jr',logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Nickjr.png',
-                    	url: 'https://kicksball.com/player/nickjr' },
-                { id: 'sd-nickelodeon', name: 'Nickelodeon', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Nickelodeon.png',
-                    	url: 'https://kicksball.com/player/nickelodeon' },
-                { id: 'sd-boomerang', name: 'Boomerang', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/Boomerang.png',
-                    	url: 'https://kicksball.com/player/boomerang' },
-
-        
-            ],
-	   // ---------- กีฬา (sp.html) ----------
-            sp: [
-
-               	{ id: 'monomax1', name: 'monomax 1', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/monomax.png',
-                    	url: 'https://kicksball.com/player/monomax-sports1' },  
-               	{ id: 'monomax2', name: 'monomax 2', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/monomax.png',
-                    	url: 'https://kicksball.com/player/monomax-sports2' },  
-               	{ id: 'monomax3', name: 'monomax 3', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/monomax.png',
-                    	url: 'https://kicksball.com/player/monomax-sports3' },  
-               	{ id: 'monomax4', name: 'monomax 4', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/monomax.png',
-                    	url: 'https://kicksball.com/player/monomax-sports4' },  
-               	{ id: 'monomax5', name: 'monomax 5', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/monomax.png',
-                    	url: 'https://kicksball.com/player/monomax-sports5' },  
-               	{ id: 'monomax5', name: 'monomax 6', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/monomax.png',
-                    	url: 'https://kicksball.com/player/monomax-sports6' },  
-               	{ id: 'monomax7', name: 'monomax 7', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/monomax.png',
-                    	url: 'https://kicksball.com/player/monomax-sports7' }, 
-              	{ id: 'epl-bein1bkp', name: 'beIN 1', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/bein-1.png',
-                    	url: 'https://kicksball.com/player/bein1' },  
-               	{ id: 'epl-bein2bkp', name: 'beIN 2 HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/bein-2.png',
-			url: 'https://kicksball.com/player/bein2' }, 
-             	{ id: 'epl-bein3bkp', name: 'beIN 3 HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/bein-3.png',
-                    	url: 'https://kicksball.com/player/bein3' }, 
-                { id: 'hd-spotv', name: 'SPOTV', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/spotv.png',
-			url: 'https://kicksball.com/player/spotv' },		
-		{ id: 'hd-spotv', name: 'SPOTV2', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/spotv2.png',
-			url: 'https://kicksball.com/player/spotv2' },               
-                { id: 'hd-tennis', name: 'Tennis', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueTennis.png',
-			url: 'https://kicksball.com/player/truetennis' }, 
-                { id: 'golfchannel', name: 'golfchannel', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1664801941.png&s=ee6e0249481e',
-			url: 'https://kicksball.com/player/golfchannel' },              
-                { id: 'hd-tsport1', name: 'T Sport 1 HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueSport-1.png',
-			url: 'https://kicksball.com/player/tsp1' },
-		{ id: 'tsport2', name: 'T Sport2 HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueSport-2.png',
-                	url: 'https://kicksball.com/player/tsp2' },                   
-		{ id: 'tspor3', name: 'TSport3 HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueSport-3.png',
-                    	url: 'https://kicksball.com/player/tsp3' },              
-                { id: 'th-tsporthd4', name: 'T Sport 4 HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueSport-4.png',
-			url: 'https://kicksball.com/player/tsp4' },
-		{ id: 'sd-tsport5', name: 'T Sport 5 HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueSport-5.png',
-			url: 'https://kicksball.com/player/tsp5' },                      
-                { id: 'sd-tsport7bkp', name: 'T Sport7 HD', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/TrueSport-7.png',
-			url: 'https://kicksball.com/player/tsp7' },
-                { id: 'sd-tpf3', name: 'T Premier Football 3', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/tpf3.png',
-			url: 'https://kicksball.com/player/tpf3' },
-                { id: 'sd-tpf4', name: 'T Premier Football 4', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/tpf4.png',
-			url: 'https://kicksball.com/player/tpf4' },
-                { id: 'sd-tpf5', name: 'T Premier Football 5', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/tpf5.png',
-			url: 'https://kicksball.com/player/tpf5' },
-    		{ id: 'lfctv', name: 'LFC TV', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/LFCTV.png',
-			url: 'https://kicksball.com/player/lfctv' },
-                { id: 'MUTV', name: 'MUTV', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/MUTV.png',
-			url: 'https://kicksball.com/player/mutv' },
-                { id: 'nba', name: 'NBA', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1664532126.png&s=d83e2f76d5f8',
-			url: 'https://kicksball.com/player/nba'},
-                { id: 'onefc', name: 'One Championship', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/one-9.png',
-			url: 'https://kicksball.com/player/onefc' },
-                { id: 'wsport', name: 'Wsport', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1753040687.png&s=74d3232b7dde',
-			url: 'https://kicksball.com/player/w-sport' },
-                { id: 'arenasport2', name: 'arenasport2', logo: 'https://raw.githubusercontent.com/jasminrabbit/logo/refs/heads/main/arena2.png',
-			url: 'https://kicksball.com/player/arenasport2' },
-                { id: 'cbssports', name: 'cbssports', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1697707418.png&s=e037c3c767cf',
-			url: 'https://kicksball.com/player/cbssports' },
-                { id: 'maxsport1hr', name: 'maxsport1hr', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1731005824.png&s=439f51c14f78',
-			url: 'https://kicksball.com/player/maxsport1hr' },
-              { id: 'dazn1', name: 'dazn1', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1679423986.png&s=da18557c3f2b',
-			url: 'https://kicksball.com/player/dazn1' },
-              { id: 'dazn2', name: 'dazn2', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1694286704.png&s=553d03c157b1',
-			url: 'https://kicksball.com/player/dazn2' },
-              { id: 'dazn1es', name: 'dazn1es', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1715571844.png&s=ad52518339ae',
-			url: 'https://kicksball.com/player/dazn1es' },
-              { id: 'dazn2es', name: 'dazn2es', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1715571857.png&s=285bf8fb35f6',
-			url: 'https://kicksball.com/player/dazn2es' },
-            { id: 'dazn3es', name: 'dazn3es', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1737512608.png&s=55f54676091a',
-			url: 'https://kicksball.com/player/dazn3es' },
-            { id: 'daznf1', name: 'daznf1', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1696279327.png&s=9a58618567f2',
-			url: 'https://kicksball.com/player/daznf1' },
-            { id: 'foxsports1usa', name: 'foxsports1usa', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1664219664.png&s=639721d08c39',
-			url: 'https://kicksball.com/player/foxsports1usa' },
-            { id: 'foxsports2usa', name: 'foxsports2usa', logo: 'https://kicksball.com/img/proxy?u=https%3A%2F%2Fliveplayback.net%2Fuploads%2F1673668104.png&s=8e14abd2b84a',
-			url: 'https://kicksball.com/player/foxsports2usa' },
-            { id: 'sporttv1', name: 'sporttv1', logo: '',
-			url: 'https://kicksball.com/player/sporttv1' },
-            { id: 'event1', name: 'event1', logo: '',
-			url: 'https://kicksball.com/player/event1' },
-          { id: 'event2', name: 'event2', logo: '',
-			url: 'https://kicksball.com/player/event2' },
-          { id: 'event3', name: 'event3', logo: '',
-			url: 'https://kicksball.com/player/event3' },
-          { id: 'event4', name: 'event4', logo: '',
-			url: 'https://kicksball.com/player/event4' },
-          { id: 'event5', name: 'event5', logo: '',
-			url: 'https://kicksball.com/player/event5' },
-          { id: 'event6', name: 'event6', logo: '',
-			url: 'https://kicksball.com/player/event6' },
-          { id: 'event7', name: 'event7', logo: '',
-			url: 'https://kicksball.com/player/event7' },
-          { id: 'event8', name: 'event8', logo: '',
-			url: 'https://kicksball.com/player/event8' },
-
-
-
-            ],
-
-      // ---------- AIS Play Sports (as.html) ----------
-            as: [
-            { id: 'playsportsfootball1', name: 'เพลย์สปอร์ต 1', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20250820134447018596.png',
-			url: 'https://kicksball.com/player/playsportsfootball1' },
-            { id: 'playsportsfootball2', name: 'เพลย์สปอร์ต 2', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20250820134510018921.png',
-			url: 'https://kicksball.com/player/playsportsfootball2' },
-            { id: 'playsportsfootball3', name: 'เพลย์สปอร์ต 3 T1', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20250820134307018922.png',
-			url: 'https://kicksball.com/player/playsportsfootball3' },
-            { id: 'playsportsfootball4', name: 'เพลย์สปอร์ต 4 T1', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20250820134554018923.png',
-			url: 'https://kicksball.com/player/playsportsfootball4' },
-            { id: 'playsportsfootball5', name: 'เพลย์สปอร์ต 5 T2', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20250820134554018923.png',
-			url: 'https://kicksball.com/player/playsportsfootball5' },
-            { id: 'playsportsfootball6', name: 'เพลย์สปอร์ต 6 T2', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20250820141703018925.png',
-			url: 'https://kicksball.com/player/playsportsfootball6' },
-            { id: 'playsportsfootball7', name: 'เพลย์สปอร์ต 7 T2', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20250820141713018926.png',
-			url: 'https://kicksball.com/player/playsportsfootball7' },
-            { id: 'playsportsfootball8', name: 'เพลย์สปอร์ต 8 T2', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250820141727018927.png',
-			url: 'https://kicksball.com/player/playsportsfootball8' },
-            { id: 'playsportsfootball9', name: 'เพลย์สปอร์ต 9 T2', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250820141740018928.png',
-			url: 'https://kicksball.com/player/playsportsfootball9' },
-            { id: 'playsportsfootball10', name: 'เพลย์สปอร์ต 10 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250820141752018929.png',
-			url: 'https://kicksball.com/player/playsportsfootball10' },
-            { id: 'playsportsfootball11', name: 'เพลย์สปอร์ต 11 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909155033022500.png',
-			url: 'https://kicksball.com/player/playsportsfootball11' },
-            { id: 'playsportsfootball12', name: 'เพลย์สปอร์ต 12 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163216022531.png',
-			url: 'https://kicksball.com/player/playsportsfootball12' },
-            { id: 'playsportsfootball13', name: 'เพลย์สปอร์ต 13T3 ', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163244022532.png',
-			url: 'https://kicksball.com/player/playsportsfootball13' },
-            { id: 'playsportsfootball14', name: 'เพลย์สปอร์ต 14 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163300022533.png',
-			url: 'https://kicksball.com/player/playsportsfootball14' },
-            { id: 'playsportsfootball15', name: 'เพลย์สปอร์ต 15 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163318022534.png',
-			url: 'https://kicksball.com/player/playsportsfootball15' },
-            { id: 'playsportsfootball16', name: 'เพลย์สปอร์ต 16 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163342022535.png',
-			url: 'https://kicksball.com/player/playsportsfootball16' },
-            { id: 'playsportsfootball17', name: 'เพลย์สปอร์ต 17 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163358022536.png',
-			url: 'https://kicksball.com/player/playsportsfootball17' },
-           { id: 'playsportsfootball18', name: 'เพลย์สปอร์ต 18 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163413022512.png',
-			url: 'https://kicksball.com/player/playsportsfootball18' },
-           { id: 'playsportsfootball19', name: 'เพลย์สปอร์ต 19 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163428022513.png',
-			url: 'https://kicksball.com/player/playsportsfootball19' },
-           { id: 'playsportsfootball20', name: 'เพลย์สปอร์ต 20 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163443022537.png',
-			url: 'https://kicksball.com/player/playsportsfootball20' },
-           { id: 'playsportsfootball21', name: 'เพลย์สปอร์ต 21 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163458022538.png',
-			url: 'https://kicksball.com/player/playsportsfootball21' },
-           { id: 'playsportsfootball22', name: 'เพลย์สปอร์ต 22 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163511022539.png',
-			url: 'https://kicksball.com/player/playsportsfootball22' },
-           { id: 'playsportsfootball23', name: 'เพลย์สปอร์ต 23 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163527022540.png',
-			url: 'https://kicksball.com/player/playsportsfootball23' },
-           { id: 'playsportsfootball24', name: 'เพลย์สปอร์ต 24 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163543022541.png',
-			url: 'https://kicksball.com/player/playsportsfootball24' },
-           { id: 'playsportsfootball25', name: 'เพลย์สปอร์ต 25 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163557022542.png',
-			url: 'https://kicksball.com/player/playsportsfootball25' },
-           { id: 'playsportsfootball26', name: 'เพลย์สปอร์ต 26 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163611022543.png',
-			url: 'https://kicksball.com/player/playsportsfootball26' },
-           { id: 'playsportsfootball27', name: 'เพลย์สปอร์ต 27 T3', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20250909163624022544.png',
-			url: 'https://kicksball.com/player/playsportsfootball27' },
-            { id: 'playsports41', name: 'เพลย์สปอร์ต 41 มวย', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20260422135014049847.png',
-			url: 'https://kicksball.com/player/playsports41' },
-            { id: 'playsports46', name: 'เพลย์สปอร์ต 46 Esport', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20251009133158026251.png',
-			url: 'https://kicksball.com/player/playsports46' },
-            { id: 'playsports51', name: 'เพลย์สปอร์ต 51 NFL', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20250820084603019566.png',
-			url: 'https://kicksball.com/player/playsports51' },
-            { id: 'playsports52', name: 'เพลย์สปอร์ต 52 NFL', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20250901150258021674.png',
-			url: 'https://kicksball.com/player/playsports52' },
-            { id: 'playsports53', name: 'เพลย์สปอร์ต 53 NFL', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20250901150316021675.png',
-			url: 'https://kicksball.com/player/playsports53' },
-            { id: 'playsports55', name: 'เพลย์สปอร์ต 55 NBA', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20251001131957025352.png',
-			url: 'https://kicksball.com/player/playsports55' },
-            { id: 'playsports56', name: 'เพลย์สปอร์ต 56 NBA', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20251001132050025353.png',
-			url: 'https://kicksball.com/player/playsports56' },
-            { id: 'playsports57', name: 'เพลย์สปอร์ต 57 NBA', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20260506151431051870.png',
-			url: 'https://kicksball.com/player/playsports57' },
-            { id: 'playsports61', name: 'เพลย์สปอร์ต 61 กอล์ฟ', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20251226102333034473.png',
-			url: 'https://kicksball.com/player/playsports61' },
-            { id: 'playsports64', name: 'เพลย์สปอร์ต 64 กอล์ฟ', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20251226110300034557.png',
-			url: 'https://kicksball.com/player/playsports64' },
-            { id: 'playsports66', name: 'เพลย์สปอร์ต 66 กอล์ฟ', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20251226191646034596.png',
-			url: 'https://kicksball.com/player/playsports66' },
-            { id: 'playsports69', name: 'เพลย์สปอร์ต 69 กอล์ฟ', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20251226191916034600.png',
-			url: 'https://kicksball.com/player/playsports69' },
-            { id: 'playsports71', name: 'เพลย์สปอร์ต 71 เทนนิส', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20260106094208034571.png',
-			url: 'https://kicksball.com/player/playsports71' },
-            { id: 'playsports72', name: 'เพลย์สปอร์ต 72 เทนนิส', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20260106094343034572.png',
-			url: 'https://kicksball.com/player/playsports72' },
-            { id: 'playsports73', name: 'เพลย์สปอร์ต 73 เทนนิส', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20260106094531034573.png',
-			url: 'https://kicksball.com/player/playsports73' },
-            { id: 'playsports74', name: 'เพลย์สปอร์ต 74 เทนนิส', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20260106094717034581.png',
-			url: 'https://kicksball.com/player/playsports74' },
-            { id: 'playsports90', name: 'เพลย์สปอร์ต 90 บุนเดสลีก้า', logo: 'https://tr.play-rfcdn.ais.th/iptvepg/images/poster/20260629121703060032.png',
-			url: 'https://kicksball.com/player/playsports90'},
-            { id: 'playsports91', name: 'เพลย์สปอร์ต 91 บุนเดสลีก้า', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20260731134749064630.png',
-			url: 'https://kicksball.com/player/playsports91'},
-            { id: 'playsports92', name: 'เพลย์สปอร์ต 92 บุนเดสลีก้า', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20260731134816064651.png',
-			url: 'https://kicksball.com/player/playsports92'},
-            { id: 'playsports93', name: 'เพลย์สปอร์ต 93 บุนเดสลีก้า', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20260731134830064652.png',
-			url: 'https://kicksball.com/player/playsports93'},
-            { id: 'playsports94', name: 'เพลย์สปอร์ต 94 บุนเดสลีก้า', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20260731134851064653.png',
-			url: 'https://kicksball.com/player/playsports94'},
-            { id: 'playsports95', name: 'เพลย์สปอร์ต 95 บุนเดสลีก้า', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20260806091703064654.png',
-			url: 'https://kicksball.com/player/playsports95'},
-            { id: 'playsports96', name: 'เพลย์สปอร์ต 96 บุนเดสลีก้า', logo: 'https://tr.play-rfcdn.ais.th:443/iptvepg/images/poster/20260731134957064655.png',
-			url: 'https://kicksball.com/player/playsports96'},
-
-
-
-
-
-             
-            ],
-
-  
-            // ---------- อื่นๆ (ot.html)  ----------
-            ot: [
-
-                { id: 'movie2free', name: 'movie2free', logo: 'https://movie2free.co/wp-content/uploads/2026/07/movie2free.png',
-                    url: 'https://movie2free.co/' },
-   		{ id: 'hd24k', name: 'hd24k', logo: 'https://hd24k.com/wp-content/uploads/2024/11/hd24k.png',
-                    url: 'https://hd24k.com/' },
-   		{ id: 'series99', name: 'series99', logo: 'https://series99.net/wp-content/uploads/2026/01/series99-HD.png',
-                    url: 'https://series99.net/' },             
-            ]
-
-
-        };
-
-        // ============================================================
-        //  STATE
-        // ============================================================
-        let currentCategory = 'fr';
-        let searchTerm = '';
-
-        // DOM refs
-        const categoryContainer = document.getElementById('categoryContainer');
-        const channelsGrid = document.getElementById('channelsGrid');
-        const categoryTitle = document.getElementById('categoryTitle');
-        const resultCount = document.getElementById('resultCount');
-        const searchInput = document.getElementById('searchInput');
-        const playerModal = document.getElementById('playerModal');
-        const playerIframe = document.getElementById('playerIframe');
-        const closeModalBtn = document.getElementById('closeModalBtn');
-
-        // ============================================================
-        //  CATEGORY DEFINITIONS
-        // ============================================================
-        const CATEGORIES = [
-            	{ key: 'fr', label: 'ฟรีทีวี', icon: 'bi-tv' },
-		{ key: 'sp', label: 'กีฬา', icon: 'bi-trophy' },
-		{ key: 'as', label: 'เพลย์สปอร์ต', icon: 'bi-trophy' },
-            	{ key: 'dc', label: 'สารคดี', icon: 'bi-book' },
-            	{ key: 'mv', label: 'บันเทิง', icon: 'bi-film' },
-                { key: 'kd', label: 'เด็ก', icon: 'bi-emoji-smile' },
-		{ key: 'ot', label: 'Web อื่น', icon: 'bi-emoji-smile' },
-            
-	   
-        ];
-
-        // ============================================================
-        //  RENDER FUNCTIONS
-        // ============================================================
-        function renderCategories() {
-            categoryContainer.innerHTML = CATEGORIES.map(cat =>
-                `<button class="cat-btn ${cat.key === currentCategory ? 'active' : ''}" data-category="${cat.key}">
-                    <i class="bi ${cat.icon}"></i> ${cat.label}
-                </button>`
-            ).join('');
-
-            // Event listeners
-            document.querySelectorAll('.cat-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const key = btn.dataset.category;
-                    if (key === currentCategory && searchTerm === '') return;
-                    currentCategory = key;
-                    searchTerm = '';
-                    searchInput.value = '';
-                    updateUI();
-                });
-            });
-        }
-
-        function getChannelsForCategory(key) {
-            return CHANNELS[key] || [];
-        }
-
-        function getAllChannels() {
-            let all = [];
-            for (const key in CHANNELS) {
-                all = all.concat(CHANNELS[key].map(ch => ({ ...ch, category: key })));
-            }
-            return all;
-        }
-
-        function renderChannels(channels) {
-            if (!channels || channels.length === 0) {
-                channelsGrid.innerHTML = `
-                    <div class="empty-state">
-                        <i class="bi bi-search"></i>
-                        <p>ไม่พบช่องที่ค้นหา</p>
-                    </div>
-                `;
-                resultCount.textContent = '0 ช่อง';
-                return;
-            }
-
-            channelsGrid.innerHTML = channels.map(ch =>
-                `<div class="channel-card" data-url="${ch.url}" data-name="${ch.name}">
-                    <div class="logo-wrap">
-                        <img src="${ch.logo}" alt="${ch.name}" loading="lazy" onerror="this.style.display='none'">
-                    </div>
-                    <span class="channel-name">${ch.name}</span>
-                    <i class="bi bi-play-circle play-icon"></i>
-                </div>`
-            ).join('');
-
-            resultCount.textContent = `${channels.length} ช่อง`;
-
-            // Click handler for each card
-            document.querySelectorAll('.channel-card').forEach(card => {
-                card.addEventListener('click', () => {
-                    const url = card.dataset.url;
-                    openPlayer(url);
-                });
-            });
-        }
-
-        function updateUI() {
-            // Update category title
-            const cat = CATEGORIES.find(c => c.key === currentCategory);
-            categoryTitle.textContent = cat ? cat.label : '';
-
-            // Highlight active category
-            document.querySelectorAll('.cat-btn').forEach(btn => {
-                btn.classList.toggle('active', btn.dataset.category === currentCategory);
-            });
-
-            // Get channels
-            let channels = [];
-            if (searchTerm.trim() === '') {
-                channels = getChannelsForCategory(currentCategory);
-            } else {
-                // Search across all categories
-                const all = getAllChannels();
-                const term = searchTerm.trim().toLowerCase();
-                channels = all.filter(ch =>
-                    ch.name.toLowerCase().includes(term) ||
-                    ch.id.toLowerCase().includes(term)
-                );
-                // แสดงหมวดหมู่ที่ค้นหา
-                categoryTitle.textContent = `ผลการค้นหา "${searchTerm.trim()}"`;
-            }
-
-            renderChannels(channels);
-        }
-
-        // ============================================================
-        //  PLAYER MODAL
-        // ============================================================
-        function openPlayer(url) {
-            playerIframe.src = url; autoplay=1;
-            playerModal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closePlayer() {
-            playerIframe.src = '';
-            playerModal.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-
-        // Close modal events
-        closeModalBtn.addEventListener('click', closePlayer);
-        playerModal.addEventListener('click', (e) => {
-            if (e.target === playerModal) closePlayer();
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.category;
+          if (key === currentCategory && searchTerm === '') return;
+          currentCategory = key;
+          searchTerm = '';
+          searchInput.value = '';
+          updateUI();
         });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closePlayer();
+      });
+    }
+
+    function getChannelsForCategory(key) {
+      return CHANNELS[key] || [];
+    }
+
+    function getAllChannels() {
+      let all = [];
+      for (const key in CHANNELS) {
+        all = all.concat(CHANNELS[key].map(ch => ({ ...ch, category: key })));
+      }
+      return all;
+    }
+
+    function renderChannels(channels) {
+      if (!channels || channels.length === 0) {
+        channelsGrid.innerHTML = `
+          <div class="empty-state">
+            <i class="bi bi-search"></i>
+            <p>ไม่พบช่องที่ค้นหา</p>
+          </div>
+        `;
+        resultCount.textContent = '0 ช่อง';
+        return;
+      }
+
+      channelsGrid.innerHTML = channels.map(ch =>
+        `<div class="channel-card" data-url="${ch.url}" data-name="${ch.name}">
+          <div class="logo-wrap">
+            ${ch.logo ? `<img src="${ch.logo}" alt="${ch.name}" loading="lazy" onerror="this.style.display='none'">` : `<i class="bi bi-tv" style="font-size:1.5rem;opacity:0.5;"></i>`}
+          </div>
+          <span class="channel-name">${ch.name}</span>
+          <i class="bi bi-play-circle play-icon"></i>
+        </div>`
+      ).join('');
+
+      resultCount.textContent = `${channels.length} ช่อง`;
+
+      document.querySelectorAll('.channel-card').forEach(card => {
+        card.addEventListener('click', () => {
+          openPlayer(card.dataset.url, card.dataset.name);
         });
+      });
+    }
 
-        // ============================================================
-        //  SEARCH
-        // ============================================================
-        searchInput.addEventListener('input', (e) => {
-            const val = e.target.value;
-            searchTerm = val;
-            updateUI();
-        });
+    function updateUI() {
+      const cat = CATEGORIES.find(c => c.key === currentCategory);
+      categoryTitle.textContent = cat ? cat.label : '';
 
-        // ============================================================
-        //  INIT
-        // ============================================================
-        renderCategories();
-        updateUI();
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.category === currentCategory);
+      });
 
-        console.log('🎬 DontKnow IPTV พร้อมใช้งานแล้ว!');
-    </script>
+      let channels = [];
+      if (searchTerm.trim() === '') {
+        channels = getChannelsForCategory(currentCategory);
+      } else {
+        const all = getAllChannels();
+        const term = searchTerm.trim().toLowerCase();
+        channels = all.filter(ch =>
+          ch.name.toLowerCase().includes(term) ||
+          ch.id.toLowerCase().includes(term)
+        );
+        categoryTitle.textContent = `ผลการค้นหา "${searchTerm.trim()}"`;
+      }
+
+      renderChannels(channels);
+    }
+
+    function openPlayer(url, name = '') {
+      modalChannelTitle.textContent = name || 'กำลังเล่นช่อง';
+      openExternalBtn.href = url;
+      playerIframe.src = url;
+      playerModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePlayer() {
+      playerIframe.src = '';
+      playerModal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    closeModalBtn.addEventListener('click', closePlayer);
+    playerModal.addEventListener('click', (e) => {
+      if (e.target === playerModal) closePlayer();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePlayer();
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchTerm = e.target.value;
+      updateUI();
+    });
+
+    renderCategories();
+    updateUI();
+  </script>
 </body>
+
 </html>
+
